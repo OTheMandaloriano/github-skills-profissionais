@@ -13,7 +13,7 @@ Instruções reutilizáveis em pt-BR para trabalho técnico: apresentação de p
 
 [![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B?style=flat-square)](README.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-0EA5E9?style=flat-square)](LICENSE)
-[![Status](https://img.shields.io/badge/status-pronto_para_uso-10B981?style=flat-square)](CHANGELOG.md)
+[![Versão](https://img.shields.io/github/v/release/OTheMandaloriano/github-skills-profissionais?style=flat-square&label=vers%C3%A3o&color=10B981)](https://github.com/OTheMandaloriano/github-skills-profissionais/releases)
 
 </div>
 
