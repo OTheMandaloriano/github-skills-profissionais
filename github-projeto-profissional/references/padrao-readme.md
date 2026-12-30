@@ -12,6 +12,12 @@ changelog. Limitações reais devem aparecer com motivo e impacto; retire as
 resolvidas. Não apresente um snapshot como estável ou integralmente auditado
 sem evidência. Não invente canais de suporte ou promessas de atendimento.
 
+O README descreve o estado atual do projeto. Quando um recurso muda, é
+renomeado ou removido, o trecho correspondente é corrigido ou apagado no mesmo
+trabalho, junto com a âncora, o requisito, a captura ou o link que só existiam
+para ele. Texto antigo ao lado do novo não é histórico: é informação errada; o
+histórico fica no changelog e nas releases.
+
 Escreva português natural, com acentos, frases curtas e uma ideia por frase.
 Prefira vírgulas, parênteses e dois-pontos a travessões. Use medidas verificáveis
 em vez de adjetivos. Evite “simplesmente”, “apenas” e “é só” em instruções que

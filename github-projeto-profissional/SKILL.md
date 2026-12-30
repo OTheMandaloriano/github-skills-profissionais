@@ -330,6 +330,27 @@ Não deixe a documentação defasada, mas também não reescreva o README para
 registrar cada detalhe de implementação. A revisão deve acompanhar mudanças
 que alteram o entendimento ou o uso do produto.
 
+### Atualizar e retirar informação defasada
+
+- A mudança que altera, renomeia ou remove algo visível revisa, no mesmo
+  trabalho, o README, o About e os documentos que descrevem aquele ponto: o
+  trecho recebe a informação nova ou sai. Não empilhe a novidade ao lado do
+  texto antigo.
+- Seção, âncora, link, badge, captura, requisito e item de inventário que só
+  existiam para o que foi removido saem junto. Nenhum link aponta para seção
+  que não existe mais.
+- Antes de fechar a mudança, procure nos textos públicos o nome do recurso, o
+  comando, o caminho, a versão, o número e a imagem afetados: o que deixou de
+  ser verdade é corrigido ou removido.
+- A descrição do About segue uma frase sobre o que o produto é hoje e para
+  quem serve. Quando escopo, público ou nome mudam, reescreva a frase em vez
+  de acumular funções; revise Topics, Website e as caixas ligadas na home na
+  mesma passada.
+- Requisito, versão mínima, porta, medida e contagem exata envelhecem rápido:
+  mudou o valor no projeto, mudou o texto na mesma mudança.
+- O histórico do que mudou vive no `CHANGELOG.md` e nas releases; o README
+  descreve apenas o estado atual.
+
 ## Limpeza antes de publicar
 
 Antes de preparar um commit ou uma publicação, confira `git status --short` e
@@ -365,5 +386,7 @@ mesmo computador.
 ## Revisão final
 
 Antes de concluir, confira que About, Topics, README, changelog, links,
-licença, imagens e releases descrevem o mesmo produto. Informe o que foi
-configurado e o que foi deixado de fora porque ainda não existe no projeto.
+licença, imagens e releases descrevem o mesmo produto e que nenhum trecho
+descreve comportamento, arquivo ou recurso que já não existe. Informe o que
+foi configurado e o que foi deixado de fora porque ainda não existe no
+projeto.

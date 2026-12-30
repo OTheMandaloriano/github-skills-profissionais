@@ -35,6 +35,11 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Referência para selecionar conteúdo de produto e desenvolvimento conforme
   evidências, com documentação por objetivo, compatibilidade, roadmap, autoria
   e créditos, além de adaptação de badges, ícones e cores ao projeto.
+- Regra de manutenção sem defasagem na skill `github-projeto-profissional`:
+  mudança que altera, renomeia ou remove comportamento corrige ou retira, no
+  mesmo trabalho, a informação antiga de README, About, requisitos, links,
+  imagens e inventários; a descrição é reescrita quando escopo, público ou nome
+  mudam.
 
 - Skill para apresentação profissional de projetos no GitHub.
 - Skill para versionamento, changelog e publicação segura.
