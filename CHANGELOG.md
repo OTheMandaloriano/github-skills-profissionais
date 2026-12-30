@@ -8,6 +8,16 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
+- Padrão visual de README na skill `github-projeto-profissional`: herói com
+  banner SVG, barra de CTA e botões de ação; âncoras nomeadas; catálogo de
+  seções com ícone e cor por papel; requisitos com logo e callout; capturas em
+  tabela; matriz de documentação; abas de community; apoio e créditos em
+  camadas; preview social.
+- Configuração do repositório descrita na skill `github-projeto-profissional`:
+  campos do About, Include in the home page, Features e formato de título e
+  corpo de release.
+- Mecânica de tag anotada e imutável, release com `gh release create` e
+  limpeza de branch após o merge na skill `versionamento-git`.
 - Skill `transcrever-video`: transcreve a fala de vídeos do YouTube, Shorts e
   arquivos locais, entrega o texto no chat e só exporta TXT, SRT, JSON, Markdown
   ou PDF na pasta escolhida pela pessoa.

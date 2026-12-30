@@ -31,7 +31,7 @@ escolhe a pasta.
 
 | Skill | Categoria | Para que serve |
 | --- | --- | --- |
-| [`github-projeto-profissional`](github-projeto-profissional/SKILL.md) | GitHub | Organiza README, arquitetura, demonstrações, About, Topics, Releases, Deployments, Packages e branches. |
+| [`github-projeto-profissional`](github-projeto-profissional/SKILL.md) | GitHub | Organiza README, identidade visual, arquitetura, demonstrações, About, Topics, Releases, Deployments, Packages e branches. |
 | [`versionamento-git`](versionamento-git/SKILL.md) | Git | Mantém commits coesos, revisa o diff preparado, atualiza changelog quando necessário e publica com segurança. |
 | [`transcrever-video`](transcrever-video/SKILL.md) | Mídia | Transcreve a fala de vídeos no chat, sem resíduo em disco, e exporta TXT/SRT/JSON/MD/PDF sob demanda. |
 
@@ -49,7 +49,7 @@ para outras pessoas encontrarem ou contribuírem no GitHub.
 Ela ajuda a organizar:
 
 - nome, descrição, About e Topics do repositório;
-- README, instalação, recursos principais e limitações;
+- README, herói visual, instalação, recursos principais e limitações;
 - logo, capturas de tela, vídeo e diagrama de arquitetura, quando existirem;
 - Issues, pull requests, contribuição, segurança e licença;
 - uso correto de branches, deployments, packages e releases.

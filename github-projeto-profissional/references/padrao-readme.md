@@ -48,7 +48,64 @@ Exemplo, após adicionar o arquivo correspondente:
 Use alt vazio para ícone decorativo e descrição para imagem informativa.
 Um ícone genérico não constitui marca própria. Novo logo depende de autorização.
 Use dimensão explícita, align="top" e espaçamento consistente. Confira as
-âncoras geradas depois de incluir imagens ou espaços nos títulos.
+âncoras geradas depois de incluir imagens ou espaços nos títulos, e prefira
+âncoras nomeadas, como abaixo.
+
+## Herói da página
+
+Projetos com identidade e um primeiro passo claro podem abrir com um herói
+curto: banner, navegação, promessa, badges e ação. Um projeto pequeno resolve
+com título, descrição e badges, sem banner nem botões.
+
+- **Banner:** SVG de 1280×420 (ou proporção equivalente) versionado em
+  `assets/brand/`, com wordmark desenhado em paths ou retângulos, sem fonte
+  externa, fundo próprio, uma linha de promessa e um detalhe gráfico. Exporte
+  a mesma arte em PNG 1280×640 para o preview social do repositório.
+- **Barra de CTA:** dois badges `for-the-badge` no topo, com o rótulo em forma
+  de pergunta e a ação abrindo um template de issue real
+  (`issues/new?template=...`). Sem template real, não use a barra.
+- **Navegação:** uma linha de links em âncoras nomeadas, de preferência logo
+  depois do banner, apontando para seções e documentos que existem.
+- **Promessa:** a mesma do banner vive em `<h3>` de texto. Imagem não é lida por
+  busca nem por leitor de tela.
+- **Botões de ação:** até três, em SVG próprio dentro de `assets/brand/`, com
+  cerca de 52 px de altura, texto legível nos dois temas e contraste adequado
+  (texto escuro sobre cor clara, ou claro sobre escuro). Cada botão aponta para
+  uma âncora existente ou um destino real.
+- Agrupe banner, navegação, promessa, badges e botões dentro de um único bloco
+  centralizado; do resumo em diante, o corpo fica à esquerda.
+
+Não preencha o herói com destino inventado, contador artificial ou estado sem
+medição. Botão que não leva a lugar nenhum derruba a credibilidade da página.
+
+## Âncoras nomeadas e bloco de seção
+
+Antes de cada `<h2>`, crie a âncora com `<a name="slug"></a>` e aponte a
+navegação para `#slug`. Não dependa do identificador gerado pelo título: ele
+muda quando o ícone, a caixa ou a pontuação mudam.
+
+```html
+<a name="requisitos"></a>
+<h2><img src="https://api.iconify.design/solar/checklist-minimalistic-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Requisitos</h2>
+```
+
+- Ícone Solar `bold` de 24 a 26 px, título em caixa de frase, `---` separando
+  as seções.
+- A cor do ícone comunica o papel da seção e se repete no projeto inteiro:
+  azul `#3B82F6` para informação e estrutura; verde `#22C55E` para
+  disponibilidade, recursos, instalação e contribuição; laranja `#F97316` para
+  atenção e limite; dourado `#EAB308` para crédito.
+- Relação conferida no catálogo Solar para cada papel:
+
+| Papel | Cor | Exemplos de seção e ícone |
+| --- | --- | --- |
+| Informação e estrutura | `#3B82F6` | Visão geral `info-circle-bold`; Requisitos `checklist-minimalistic-bold`; Documentação `document-text-bold`; Ferramentas ou capturas `gallery-wide-bold`; Arquitetura `layers-bold`; Estrutura de arquivos `folder-with-files-bold`; Uso `play-circle-bold`; Apoio `code-square-bold` |
+| Recursos, instalação e contribuição | `#22C55E` | Recursos `widget-4-bold`; Instalação `download-minimalistic-bold`; Segurança e privacidade `shield-check-bold`; Contribuindo `users-group-rounded-bold` |
+| Atenção e limite | `#F97316` | Limitações `danger-triangle-bold` |
+| Crédito | `#EAB308` | Créditos `medal-ribbon-star-bold` |
+
+Se o projeto usar outra coleção de ícones, confirme os nomes no catálogo antes
+de escrever, como já diz a seção anterior.
 
 ## Badges e navegação
 
@@ -67,6 +124,14 @@ partes, e labelColor controla a primeira. Underline vira espaço; hífens litera
 precisam do escape previsto pelo Shields. Todo badge deve ter destino útil.
 Não invente versões, builds ou status. Os links de entrada devem levar a seções
 ou documentos existentes. Centralize só o cabeçalho; mantenha o corpo à esquerda.
+
+Em projetos multiplataforma, a primeira fileira pode listar as plataformas com
+versão mínima e logo de marca (por exemplo, `macOS 15+` ou `Android 11+`), cada
+uma apontando para a documentação correspondente. Fatos vivos, como última
+versão ou estrelas, são lidos do GitHub; badge de versão ou de CI entra depois
+que a release e o fluxo existem, porque antes o Shields responde "not found".
+Em cabeçalho escuro, use `labelColor` escuro nos `flat-square` para manter a
+fileira coesa.
 
 ## Idiomas e bandeiras
 
@@ -90,6 +155,35 @@ Considere variantes regionais; bandeiras não substituem o nome acessível do id
 
 O exemplo pressupõe arquivos existentes, com atribuição conforme a licença.
 Só traduza o que será mantido; não publique bandeiras para páginas ausentes.
+
+## Requisitos, capturas e documentação
+
+**Requisitos.** Tabela de três colunas: logo, requisito e observação. A
+primeira coluna fica sem cabeçalho e leva o logo (devicon ou Simple Icons,
+18 px); a segunda traz o requisito com a versão exata em negrito; a terceira
+diz a consequência, com o caminho em `código` e o que não é distribuído no
+repositório. Portas, versões e medidas exatas, nunca "alguns".
+
+| | Requisito | Observação |
+|---|---|---|
+| <img src="https://api.iconify.design/devicon/nodejs.svg?width=18" alt="" align="top" /> | **Node.js 20** | acompanha o projeto, em `runtime/` |
+| <img src="https://api.iconify.design/solar/routing-2-bold.svg?width=18" alt="" align="top" /> | **Portas livres** | 5222, 5224 |
+
+Reserve callout do GitHub (`> [!NOTE]`, `> [!WARNING]`, `> [!IMPORTANT]`) para
+a pegadinha que muda o uso, como "use o runtime que vem junto". Callout em
+prosa comum vira ruído visual.
+
+**Capturas.** Abra a seção com uma frase de procedência: onde, quando e como a
+imagem foi capturada. Organize em tabela de duas colunas, com a legenda na
+célula de cima e `alt` descritivo na imagem; a primeira captura pode abrir a
+página com 900 px de largura. O excedente entra em `<details>` com resumo. Nada
+de dado pessoal, token, caminho de usuário ou tela de cliente na imagem.
+
+**Matriz de documentação.** Quando houver documentos em mais de um idioma,
+monte uma tabela `Documento` × colunas de idioma, com link real em cada célula.
+Acima dela, uma frase diz quantos idiomas existem e qual é o original. Se um
+script confere a sincronia das traduções, cerque a tabela com
+`<!-- documentos -->` e `<!-- /documentos -->`.
 
 ## Estrutura e aprofundamento
 
@@ -118,6 +212,39 @@ Conteúdo detalhado, com uma linha por arquivo.
 Use tabelas para requisitos, limitações e outras comparações; callouts para
 avisos relevantes. Não esconda limitações essenciais no details. Preserve as
 demonstrações solicitadas e confira imagens, player, áudio, legendas e links.
+
+## Abas de community
+
+A barra de abas do repositório (README, Code of conduct, Contributing, licença
+e Security) aparece quando existem, respectivamente, `README.md`,
+`.github/CODE_OF_CONDUCT.md`, `.github/CONTRIBUTING.md`, `LICENSE` e
+`.github/SECURITY.md` (na raiz ou em `.github/`). Mantenha os que têm conteúdo
+real: código de conduta exige canal de contato verdadeiro, e política de
+segurança exige um canal privado real.
+
+## Apoio e créditos
+
+**Apoio.** No fim do README, se o repositório for público e receber issues, um
+bloco curto com pergunta, uma frase e dois botões `for-the-badge` com o logo do
+GitHub: `DEIXAR UMA ESTRELA` aponta para `/stargazers` e `RELATAR PROBLEMA`
+para `/issues/new/choose`. Sem pedido de doação, contador artificial ou
+promessa de resposta.
+
+```html
+<p align="center"><b>Este projeto ajudou você?</b></p>
+<p align="center">Sua contribuição ajuda a manter este projeto.</p>
+
+<p align="center">
+  <a href="https://github.com/PROPRIETARIO/REPOSITORIO/stargazers"><img src="https://img.shields.io/badge/DEIXAR_UMA_ESTRELA-B45309?style=for-the-badge&logo=github&logoColor=white" alt="Deixar uma estrela no GitHub"></a>
+  <a href="https://github.com/PROPRIETARIO/REPOSITORIO/issues/new/choose"><img src="https://img.shields.io/badge/RELATAR_PROBLEMA-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Relatar problema"></a>
+</p>
+```
+
+**Créditos.** Um rótulo curto por papel ("Autoria", "Manutenção deste fork",
+"Base original") e o nome num badge clicável para o perfil real. Separe autoria
+original, manutenção do fork e contribuições de terceiros; em projeto original,
+uma linha de autoria basta. Não junte autor original e mantenedor do fork na
+mesma linha.
 
 ## Evidência de entrega
 

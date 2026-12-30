@@ -198,6 +198,23 @@ Siga primeiro as regras da branch atual, a convenção do projeto e o verbo do
 pedido. Uma solicitação de "publique a atualização" autoriza o envio da
 mudança concluída, mas não autoriza lançar uma versão se isso não foi pedido.
 
+### Tag e release
+
+Versão publicada usa SemVer (`vMAJOR.MINOR.PATCH`) com tag anotada no commit
+liberado. Envie a tag junto com a publicação; depois de enviada, ela não se
+move nem se renumera, e erro corrigido sai na próxima versão.
+
+```bash
+git tag -a v1.0.0 -m "v1.0.0 — estado curto"
+git push origin v1.0.0
+gh release create v1.0.0 --title "v1.0.0 — estado curto" --notes-file NOTAS.md
+```
+
+Use `--prerelease` até validar; o selo "Latest" fica com o último estável e o
+título segue `vX.Y.Z — estado curto`. Depois do merge, apague a branch de
+trabalho, local e remota: `git branch -d <branch>` e
+`git push origin --delete <branch>`.
+
 ---
 
 ## 4. Fluxo

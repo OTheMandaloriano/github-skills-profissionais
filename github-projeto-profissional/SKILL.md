@@ -1,6 +1,6 @@
 ---
 name: github-projeto-profissional
-description: Organiza e mantém a apresentação profissional de um repositório no GitHub, incluindo README, About, Topics, releases, demonstrações, deployments, packages e branches. Use ao criar, publicar ou revisar um projeto.
+description: Organiza e mantém a apresentação profissional de um repositório no GitHub, incluindo README e identidade visual, About, Topics, releases, demonstrações, deployments, packages e branches. Use ao criar, publicar ou revisar um projeto.
 ---
 
 # Projeto profissional no GitHub
@@ -47,6 +47,10 @@ histórico recente antes de propor alterações. Preserve a convenção existent
 quando ela estiver clara. Não invente funcionalidades, números, imagens,
 releases, deployments ou packages para preencher uma página vazia.
 
+Descreva práticas pelo que elas fazem, sem citar projetos, repositórios ou
+perfis de terceiros como referência de padrão: eles podem sair do ar. Link
+externo entra quando for dependência, fonte ou atribuição necessária.
+
 ## A identidade do repositório
 
 O nome da pasta e o título devem descrever o produto de forma direta. Evite
@@ -57,7 +61,8 @@ avaliar links, clones, integrações e dependentes.
 Configure a seção **About** com informação verificável:
 
 - **Descrição:** uma frase que diga o que o projeto é e para quem serve.
-- **Website:** a documentação, demonstração ou página oficial, quando existir.
+- **Website:** a documentação, demonstração ou página oficial, quando existir;
+  vazio é melhor que link morto.
 - **Topics:** de 3 a 10 termos em minúsculas que descrevam tecnologia,
   plataforma, domínio e finalidade. Não repita o nome do repositório.
 - **Licença:** use uma licença real e compatível com o código. Forks sem
@@ -66,11 +71,18 @@ Configure a seção **About** com informação verificável:
 O README explica o produto por completo. About e Topics servem para que ele
 seja encontrado antes mesmo de ser aberto.
 
+Em Settings → About, em **Include in the home page**, marque Releases, Packages
+e Deployments somente quando existirem e forem mantidos; desmarque o que está
+vazio. Em Settings → Features, mantenha Wiki, Discussions, Projects e Issues
+somente com conteúdo ou manutenção real. Para o preview social, use uma imagem
+1280×640 com a mesma identidade do README.
+
 ## README e documentação
 
 Antes de criar ou revisar um README, leia
 [o padrão de README e verificação visual](references/padrao-readme.md).
-Ele detalha ícones, badges, bandeiras, escrita, navegação e inventários.
+Ele detalha herói, âncoras nomeadas, catálogo de seções, ícones, badges,
+bandeiras, requisitos, capturas, matriz de documentação, escrita e inventários.
 
 Ao preparar uma apresentação completa ou adaptar referências visuais, leia também
 [conteúdo do projeto e adaptação da apresentação](references/conteudo-projeto.md).
@@ -220,7 +232,8 @@ Use cada recurso somente quando houver produto ou processo para sustentá-lo:
 
 | Recurso | Quando faz sentido | Padrão de qualidade |
 | --- | --- | --- |
-| Releases | Existe uma versão utilizável, testada, versionada e pronta para consumo. | Tag anotada, notas claras, arquivos verificáveis e instruções de atualização. |
+| Releases | Existe uma versão utilizável, testada, versionada e pronta para consumo. | Tag anotada `vX.Y.Z`, título `vX.Y.Z — estado curto`, notas em bullets para quem usa, arquivos verificáveis e instruções de atualização. |
+| Tags | Existe versão publicada ou candidata a publicação. | Uma tag anotada por versão, presa ao commit liberado; depois de enviada, não se move nem se renumera. |
 | Deployments | Há ambiente real de preview, homologação ou produção. | Ambiente, URL e estado refletem a implantação real. |
 | Packages | O projeto publica biblioteca, imagem, ação ou pacote consumido por outros projetos. | Versão, licença, instruções de uso e registro compatível. |
 | Issues e discussões | Existe manutenção pública, suporte ou decisões abertas. | Modelos claros para falhas e sugestões. |
@@ -228,6 +241,16 @@ Use cada recurso somente quando houver produto ou processo para sustentá-lo:
 
 Uma release não é um commit. O commit registra uma unidade coesa de trabalho;
 a release apresenta uma versão pronta para quem consome o projeto.
+
+### Publicação de release
+
+- O título segue `vX.Y.Z — estado curto`, por exemplo `v1.2.0 — Stable`.
+- O corpo abre com o nome do produto e a versão, e lista em bullets o que a
+  pessoa ganha, o que foi corrigido e o que fazer para atualizar.
+- Marque como pré-release até validar; o selo "Latest" pertence ao último
+  estável. Anexe os arquivos de distribuição quando o produto for executável.
+- Número de versão publicado não se renumera e tag enviada não se move: erro
+  corrigido sai na próxima versão.
 
 ### Antes de tornar público
 
@@ -266,7 +289,11 @@ docs/guia-instalacao
 
 Não mantenha branches permanentes como `dev`, `teste` ou `nova-versao` sem um
 processo de entrega que realmente as utilize. Proteja `main` quando houver
-equipe, revisão obrigatória, CI ou publicação automática.
+equipe, revisão obrigatória, CI ou publicação automática. Apague a branch de
+trabalho depois do merge, local e remota: a lista de branches mostra só o que
+está em uso. Não renomeie a branch padrão de um repositório já publicado sem
+avaliar clones, links e rotinas que apontam para ela; em repositório novo, use
+`main` desde o início.
 
 Escolha o fluxo a partir do repositório, nesta ordem:
 
