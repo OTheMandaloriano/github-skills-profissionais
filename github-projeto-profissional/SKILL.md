@@ -1,6 +1,6 @@
 ---
 name: github-projeto-profissional
-description: Organiza e mantém a apresentação profissional de um repositório no GitHub, incluindo README e identidade visual, About, Topics, releases, demonstrações, deployments, packages e branches. Use ao criar, publicar ou revisar um projeto.
+description: Organiza e mantém a apresentação profissional de um repositório no GitHub, incluindo README e identidade visual, About, Topics, releases, demonstrações, deployments, packages, branches, automação e segurança. Use ao criar, publicar ou revisar um projeto.
 ---
 
 # Projeto profissional no GitHub
@@ -249,6 +249,10 @@ a release apresenta uma versão pronta para quem consome o projeto.
   pessoa ganha, o que foi corrigido e o que fazer para atualizar.
 - Marque como pré-release até validar; o selo "Latest" pertence ao último
   estável. Anexe os arquivos de distribuição quando o produto for executável.
+- Produto executável sai como release asset com um arquivo de conferência
+  (`SHA256SUMS`) e o comando de verificação nas notas; binário não entra no
+  histórico do git. Arquivo grande e inevitável entra por Git LFS, com o
+  motivo registrado em `.gitattributes`.
 - Número de versão publicado não se renumera e tag enviada não se move: erro
   corrigido sai na próxima versão.
 
@@ -258,6 +262,20 @@ Antes de publicar, verifique se o repositório não contém e-mails pessoais,
 caminhos locais, IPs, senhas, tokens, chaves, dados de clientes ou imagens de
 terceiros sem licença. Confira se Description, Website, Topics, README,
 licença e arquivos de contribuição descrevem o mesmo produto.
+
+Conferir só a árvore atual não basta: o que foi apagado num commit continua no
+histórico e fica público no instante do push. Antes de tornar público ou
+convidar contribuidores, varra o histórico inteiro:
+
+```bash
+git log --all -p | grep -inE "password|senha|secret|token|api[_-]?key|BEGIN (RSA|PRIVATE|OPENSSH)"
+git rev-list --all --objects | grep -iE "\.env|id_rsa|credentials|\.pem"
+git log --all --format='%ae' | sort -u   # identidades: só o noreply da conta
+```
+
+Segredo encontrado se rotaciona primeiro: limpar o histórico depois não desfaz
+a exposição. Ferramenta dedicada, como gitleaks ou trufflehog, cobre o mesmo
+terreno com menos falso negativo.
 
 Não atribua uma licença nova a um fork que não possua licença compatível. Nesse
 caso, preserve a atribuição original e use `NOTICE.md` para explicar a origem
@@ -309,6 +327,45 @@ inspecione as regras e o histórico. Quando ainda houver escolha de processo que
 afete outras pessoas, explique a opção e peça direção antes de criar ou enviar
 uma branch.
 
+## Automação e proteção
+
+Automação entra quando o repositório já tem algo verificável que roda local:
+um validador, uma suíte de testes ou um build. O fluxo de integração contínua
+roda exatamente o mesmo comando que a pessoa roda na máquina; quando os dois
+divergem, o verde não significa nada.
+
+- Um workflow por portão, disparado em `push` na branch padrão e em
+  `pull_request`, com `permissions` mínimas, em geral `contents: read`.
+- Ação de terceiro presa por SHA completo, com a versão em comentário, nunca
+  `@v4` solto. `pull_request_target` não faz checkout de código vindo de pull
+  request de fora.
+- Badge de CI só depois do workflow existir e ter rodado; exigir o status como
+  obrigatório só depois de o fluxo ficar verde com regularidade.
+- Segredo de automação fica em Actions secrets, nunca no YAML.
+
+Em repositório público, ligue nas configurações do GitHub o que não vive em
+arquivo: Secret scanning e Push protection barram o segredo antes do push;
+Dependabot alerts valem quando há manifest de dependência; Private vulnerability
+reporting é obrigatório quando existe `SECURITY.md`; releases imutáveis entram
+quando o plano oferecer. Sem esses interruptores, a política de segurança no
+papel aponta para um canal que ninguém recebe.
+
+## Issues, pull requests e labels
+
+Modelo de issue só funciona quando o rótulo declarado no cabeçalho existe no
+repositório: crie a label antes do template, com o mesmo nome.
+
+- Prefira issue forms (`.yml`) quando dá para validar campo: versão, passos
+  para reproduzir, ambiente, evidência. Markdown livre (`.md`) só quando a
+  pergunta é aberta.
+- `.github/ISSUE_TEMPLATE/config.yml` aponta `contact_links` para documentação
+  ou discussões e, quando o repositório quer funil fechado, desliga issue em
+  branco com `blank_issues_enabled: false`. Sem esse arquivo, o template é só
+  sugestão.
+- O template de pull request pede apenas verificação que dá para rodar com o
+  que o repositório tem, como o comando do validador; checklist sobre algo que
+  o projeto não fornece vira ruído.
+
 ## Administração contínua
 
 Após uma atualização, avalie o impacto antes de mudar a documentação ou o
@@ -351,6 +408,19 @@ que alteram o entendimento ou o uso do produto.
 - O histórico do que mudou vive no `CHANGELOG.md` e nas releases; o README
   descreve apenas o estado atual.
 
+## Encerramento do projeto
+
+Projeto descontinuado não se apaga: apagar quebra clones, links, citações e
+builds que dependem dele.
+
+- Abra o README com a nota de descontinuação: o que foi encerrado, a data e o
+  sucessor real, se existir. Sem sucessor, diga isso e pare.
+- Publique a release final registrando o encerramento e responda as issues e
+  pull requests abertos dizendo o estado.
+- Arquive o repositório em Settings → Danger Zone → Archive this repository.
+  Ele fica somente leitura, com histórico, releases e código preservados.
+  Excluir é o último recurso, não o primeiro.
+
 ## Limpeza antes de publicar
 
 Antes de preparar um commit ou uma publicação, confira `git status --short` e
@@ -386,7 +456,7 @@ mesmo computador.
 ## Revisão final
 
 Antes de concluir, confira que About, Topics, README, changelog, links,
-licença, imagens e releases descrevem o mesmo produto e que nenhum trecho
-descreve comportamento, arquivo ou recurso que já não existe. Informe o que
-foi configurado e o que foi deixado de fora porque ainda não existe no
-projeto.
+licença, imagens e releases descrevem o mesmo produto, que nenhum trecho
+descreve comportamento, arquivo ou recurso que já não existe e que âncoras
+nomeadas e links relativos do que mudou resolvem. Informe o que foi
+configurado e o que foi deixado de fora porque ainda não existe no projeto.

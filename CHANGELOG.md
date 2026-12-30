@@ -40,6 +40,17 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
   mesmo trabalho, a informação antiga de README, About, requisitos, links,
   imagens e inventários; a descrição é reescrita quando escopo, público ou nome
   mudam.
+- Automação, segurança e encerramento na skill `github-projeto-profissional`:
+  workflow com permissões mínimas e ações presas por SHA, varredura do
+  histórico inteiro antes de tornar público, proteções que vivem nas
+  configurações do GitHub, issue forms com labels reais, encerramento por
+  arquivamento e assets com `SHA256SUMS`.
+- Varredura de segredos no histórico e conferência das identidades já gravadas
+  na skill `versionamento-git`.
+- Imagens com variante para tema escuro (`prefers-color-scheme`) e permalink
+  por commit para citação de código no padrão de README.
+- `scripts/validar_skills.py`: confere links relativos, imagens locais e
+  âncoras nomeadas dos arquivos Markdown, ignorando blocos de código.
 
 - Skill para apresentação profissional de projetos no GitHub.
 - Skill para versionamento, changelog e publicação segura.

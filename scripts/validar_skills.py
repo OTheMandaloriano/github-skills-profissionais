@@ -9,6 +9,12 @@ Confere, para cada pasta da raiz que tenha SKILL.md:
   - caminhos citados (`scripts/...`, `references/...`) existem de fato
   - scripts Python compilam (sem gravar .pyc)
 
+Confere ainda, em todo arquivo Markdown do repositorio:
+
+  - links e imagens relativos apontam para arquivo existente
+  - ancoras nomeadas (`<a name="...">`) e de titulo existem no arquivo de destino
+  - blocos de codigo, codigo inline e comentarios HTML ficam de fora
+
 Uso:
     python scripts/validar_skills.py
 
@@ -17,13 +23,20 @@ Saida: relatorio por skill. Codigo 0 quando tudo passa, 1 quando ha erro.
 
 from __future__ import annotations
 
+import html
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 PATH_RE = re.compile(r"(?<![\w/])((?:scripts|references|assets)/[A-Za-z0-9._/-]+)")
 SKIP_DIRS = {"scripts", ".git", ".github", "node_modules", "__pycache__"}
+SKIP_PARTS = {".git", "node_modules", "__pycache__"}
+LINK_RE = re.compile(r"!?\[[^\]]*\]\(\s*(<[^>]+>|[^)\s]+)(?:\s+[\"'][^)]*[\"'])?\s*\)")
+SCHEME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$")
+ANCHOR_RE = re.compile(r"""(?:<a\s+name=|\sid=)["']([^"']+)["']""", re.IGNORECASE)
 
 
 def reconfigure_stdout() -> None:
@@ -86,6 +99,96 @@ def check_python(skill_dir: Path) -> tuple[list[str], int]:
         except UnicodeDecodeError:
             problems.append(f"{path.relative_to(skill_dir)}: nao esta em UTF-8")
     return problems, count
+
+
+def strip_markdown_code(text: str) -> str:
+    """Remove cercas de codigo, codigo inline e comentarios HTML."""
+    kept: list[str] = []
+    fence: str | None = None
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            marker = stripped[:3]
+            if fence is None:
+                fence = marker
+                continue
+            if marker == fence:
+                fence = None
+                continue
+        if fence is None:
+            kept.append(line)
+    body = "\n".join(kept)
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.DOTALL)
+    return re.sub(r"`[^`\n]*`", "", body)
+
+
+def heading_slug(text: str) -> str:
+    text = re.sub(r"<[^>]+>", "", text)
+    text = html.unescape(text).replace("\xa0", " ").strip().lower()
+    kept = "".join(ch if (ch.isalnum() or ch in " -_") else "" for ch in text)
+    return kept.replace(" ", "-")
+
+
+def collect_anchors(text: str) -> set[str]:
+    body = strip_markdown_code(text)
+    anchors = {match.group(1) for match in ANCHOR_RE.finditer(body)}
+    seen: dict[str, int] = {}
+    for line in body.splitlines():
+        match = HEADING_RE.match(line)
+        if not match:
+            continue
+        base = heading_slug(match.group(1))
+        if not base:
+            continue
+        count = seen.get(base, 0)
+        seen[base] = count + 1
+        anchors.add(base if count == 0 else f"{base}-{count}")
+    return anchors
+
+
+def check_markdown_links(root: Path) -> tuple[list[str], int]:
+    problems: list[str] = []
+    files = sorted(
+        path
+        for path in root.rglob("*.md")
+        if not any(part in SKIP_PARTS for part in path.relative_to(root).parts)
+    )
+    cache: dict[Path, set[str]] = {}
+
+    def anchors_of(path: Path) -> set[str]:
+        if path not in cache:
+            cache[path] = collect_anchors(path.read_text(encoding="utf-8"))
+        return cache[path]
+
+    for path in files:
+        rel = path.relative_to(root).as_posix()
+        body = strip_markdown_code(path.read_text(encoding="utf-8"))
+        for match in LINK_RE.finditer(body):
+            target = match.group(1).strip()
+            if target.startswith("<") and target.endswith(">"):
+                target = target[1:-1].strip()
+            if not target:
+                continue
+            if target.startswith("#"):
+                anchor = unquote(target[1:])
+                if anchor and anchor not in anchors_of(path):
+                    problems.append(f"{rel}: ancora inexistente: #{anchor}")
+                continue
+            if SCHEME_RE.match(target) or target.startswith("/"):
+                continue
+            if any(token in target for token in "{}*"):
+                continue
+            file_part, _, anchor = target.partition("#")
+            file_part = unquote(file_part)
+            candidate = (path.parent / file_part).resolve()
+            if not candidate.exists():
+                problems.append(f"{rel}: link relativo nao existe: {file_part}")
+                continue
+            if anchor and candidate.suffix.lower() == ".md":
+                anchor = unquote(anchor)
+                if anchor not in anchors_of(candidate):
+                    problems.append(f"{rel}: ancora inexistente: {file_part}#{anchor}")
+    return problems, len(files)
 
 
 def validate(skill_dir: Path) -> tuple[list[str], list[str]]:
@@ -159,6 +262,13 @@ def main() -> int:
         for error in errors:
             print(f"        erro {error}")
         total_errors += len(errors)
+
+    link_errors, markdown_count = check_markdown_links(root)
+    status = "OK   " if not link_errors else "FALHA"
+    print(f"{status} markdown ({markdown_count} arquivo(s))")
+    for error in link_errors:
+        print(f"        erro {error}")
+    total_errors += len(link_errors)
 
     print()
     print(f"{len(skills)} skill(s) verificada(s), {total_errors} erro(s)")

@@ -52,7 +52,8 @@ Ela ajuda a organizar:
 - README, herói visual, instalação, recursos principais e limitações;
 - logo, capturas de tela, vídeo e diagrama de arquitetura, quando existirem;
 - Issues, pull requests, contribuição, segurança e licença;
-- uso correto de branches, deployments, packages e releases.
+- uso correto de branches, deployments, packages e releases;
+- automação, proteções do repositório e encerramento do projeto.
 
 Exemplos de pedidos:
 
@@ -239,8 +240,9 @@ Ao adicionar uma skill nova:
 5. registre a mudança no `CHANGELOG.md`.
 
 O validador confere frontmatter, nome da pasta, descrição, caminhos citados e
-sintaxe dos scripts Python de todas as skills. Ele não julga o texto — isso é
-revisão humana.
+sintaxe dos scripts Python de todas as skills, além de links relativos,
+imagens locais e âncoras nomeadas dos arquivos Markdown. Ele não julga o
+texto — isso é revisão humana.
 
 ```powershell
 python scripts\validar_skills.py

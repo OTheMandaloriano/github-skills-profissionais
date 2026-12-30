@@ -226,7 +226,7 @@ git config user.name "<seu nome de usuário GitHub>"
 git config user.email "<seu endereço noreply do GitHub>"
 ```
 
-Substitua os dois exemplos pelos dados da sua própria conta antes de executar os comandos.
+Substitua os dois exemplos pelos dados da sua própria conta antes de executar os comandos. Confira o que o histórico já gravou: `git log --all --format='%ae' | sort -u` deve mostrar só endereços da própria conta.
 
 **1. Repositório e remoto.** Confirme que existe. Se não houver, avise e
 sugira `git init` mais o remoto; nunca invente credencial.
@@ -239,6 +239,13 @@ git diff | grep -inE "password|senha|secret|token|api[_-]?key|BEGIN (RSA|PRIVATE
 
 Nenhuma linha **adicionada** pode conter segredo. Se houver, pare. Versione
 `.env.example`, jamais `.env`.
+
+Esse gate olha só a mudança de agora. Segredo que já está no histórico não
+some quando o arquivo é apagado num commit seguinte: ao tornar um repositório
+público ou abrir contribuição externa, varra o histórico inteiro, como está em
+`github-projeto-profissional`, seção "Antes de tornar público". Se o segredo já
+vazou, rotacione a credencial primeiro; limpar o histórico depois não desfaz a
+exposição.
 
 **3. Revisar.** `git status` e `git diff`. Confira o volume: se um arquivo de
 80 linhas aparece com 900 alteradas, é fim de linha convertido, não código.

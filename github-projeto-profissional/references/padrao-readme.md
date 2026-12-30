@@ -18,6 +18,12 @@ trabalho, junto com a âncora, o requisito, a captura ou o link que só existiam
 para ele. Texto antigo ao lado do novo não é histórico: é informação errada; o
 histórico fica no changelog e nas releases.
 
+Link entre arquivos do próprio repositório é relativo. Citação de linha de
+código usa permalink preso ao commit (`/blob/<sha>/caminho#L10`), não à
+branch, que muda. Toda seção citada por link tem âncora nomeada, e âncoras e
+links relativos são conferidos antes de publicar: link para seção inexistente
+é o mesmo defeito de texto desatualizado.
+
 Escreva português natural, com acentos, frases curtas e uma ideia por frase.
 Prefira vírgulas, parênteses e dois-pontos a travessões. Use medidas verificáveis
 em vez de adjetivos. Evite “simplesmente”, “apenas” e “é só” em instruções que
@@ -56,6 +62,19 @@ Um ícone genérico não constitui marca própria. Novo logo depende de autoriza
 Use dimensão explícita, align="top" e espaçamento consistente. Confira as
 âncoras geradas depois de incluir imagens ou espaços nos títulos, e prefira
 âncoras nomeadas, como abaixo.
+
+Imagem com fundo transparente, como logo, banner ou ícone de marca, ganha
+variante para tema escuro dentro de um `<picture>`: a variante clara primeiro,
+a escura com `media="(prefers-color-scheme: dark)"`. Cada variante é arte
+revisada, não filtro aplicado por cima; contraste de badge e botão também se
+confere nos dois temas.
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-escuro.svg" />
+  <img src="docs/assets/logo-claro.svg" width="220" alt="Nome do produto" />
+</picture>
+```
 
 ## Herói da página
 
@@ -259,3 +278,5 @@ O validador de SKILL.md verifica a estrutura do arquivo; ele não comprova que
 a skill foi aplicada corretamente nem que um README renderiza.
 Distinga alterado, validado localmente, publicado e observado no navegador.
 Nunca declare imagem corrigida só porque o commit, o push ou o Markdown passou.
+Âncoras nomeadas e links relativos do que foi alterado também são conferidos
+antes de concluir; quando o repositório tem um validador, ele deve cobrir isso.
