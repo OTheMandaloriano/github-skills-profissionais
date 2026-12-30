@@ -53,8 +53,10 @@ python3 scripts/validar_skills.py
 
 O validador confere, para cada pasta com `SKILL.md`: frontmatter presente,
 `name` igual ao nome da pasta, `description` utilizável, caminhos citados que
-existem de fato e scripts Python que compilam. Ele não avalia a qualidade do
-texto — isso é revisão humana.
+existem de fato e scripts Python que compilam. Também confere links relativos,
+imagens locais e âncoras nomeadas dos arquivos Markdown. Ele não avalia a
+qualidade do texto — isso é revisão humana. O mesmo comando roda em cada push
+e pull request pelo fluxo `.github/workflows/validar.yml`.
 
 Para skills com dependências, rode também a verificação da própria skill antes
 de abrir o pull request:
