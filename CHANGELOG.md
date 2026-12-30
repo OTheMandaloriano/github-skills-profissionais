@@ -6,6 +6,8 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+## [1.0.0] - 2026-12-30
+
 ### Adicionado
 
 - Padrão visual de README na skill `github-projeto-profissional`: herói com
@@ -51,6 +53,9 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
   por commit para citação de código no padrão de README.
 - `scripts/validar_skills.py`: confere links relativos, imagens locais e
   âncoras nomeadas dos arquivos Markdown, ignorando blocos de código.
+- Validação automática em cada push e pull request
+  (`.github/workflows/validar.yml`), formulários de issue em `.yml` com as
+  labels reais do repositório e seletor de issues com `config.yml`.
 
 - Skill para apresentação profissional de projetos no GitHub.
 - Skill para versionamento, changelog e publicação segura.
