@@ -1,0 +1,47 @@
+name: Sugestão de melhoria
+description: Proponha uma melhoria reutilizável para uma skill
+title: "[sugestão] "
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill ou área
+      options:
+        - github-projeto-profissional
+        - transcrever-video
+        - versionamento-git
+        - Coleção, instaladores ou validador
+        - Skill nova
+    validations:
+      required: true
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema
+      description: Qual situação real precisa de orientação melhor?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: Explique a instrução ou o comportamento desejado.
+    validations:
+      required: true
+
+  - type: textarea
+    id: impacto
+    attributes:
+      label: Impacto
+      description: Como a proposta melhora o uso da skill em projetos diferentes?
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencias
+    attributes:
+      label: Dependências
+      description: A proposta exige pacote, serviço ou acesso novo? Se sim, diga qual e como a skill deve verificar se ele está disponível.

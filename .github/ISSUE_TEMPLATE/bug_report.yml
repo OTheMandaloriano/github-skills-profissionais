@@ -1,0 +1,85 @@
+name: Relato de falha
+description: Ajude a corrigir um comportamento incorreto de uma skill
+title: "[bug] "
+labels: [bug]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill afetada
+      options:
+        - github-projeto-profissional
+        - transcrever-video
+        - versionamento-git
+        - Coleção, instaladores ou validador
+    validations:
+      required: true
+
+  - type: textarea
+    id: observado
+    attributes:
+      label: Comportamento observado
+      description: O que aconteceu, com a maior precisão possível.
+    validations:
+      required: true
+
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Comportamento esperado
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduzir
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: ferramenta
+    attributes:
+      label: Ferramenta
+      options:
+        - Codex
+        - Claude Code
+        - OpenCode
+        - Outra
+    validations:
+      required: true
+
+  - type: input
+    id: versao-ferramenta
+    attributes:
+      label: Versão da ferramenta
+      placeholder: versão exibida pela própria ferramenta
+
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema
+      placeholder: Windows 11, macOS 15, Ubuntu 24.04
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Versão do Python
+      description: Quando a skill tiver script.
+
+  - type: textarea
+    id: verificacao
+    attributes:
+      label: Saída da verificação de dependências
+      description: "Se a skill tiver verificação, cole a saída. Exemplo: python transcrever-video/scripts/transcrever.py --check"
+      render: text
+
+  - type: markdown
+    attributes:
+      value: Não inclua tokens, dados pessoais ou conversas completas.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Guia de escolha das skills
+    url: https://github.com/OTheMandaloriano/github-skills-profissionais#readme
+    about: O que cada skill faz, qual usar em cada pedido e como instalar.
+  - name: Falha de segurança
+    url: https://github.com/OTheMandaloriano
+    about: Use o contato privado indicado em SECURITY.md; não abra issue pública.
